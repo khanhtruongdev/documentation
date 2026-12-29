@@ -1,14 +1,170 @@
 \chapter{Constraint Satisfaction Problems}
 \label{Chapter4}
 
-Original slide: \footnote{\url{https://inst.eecs.berkeley.edu/~cs188/fa26/assets/lectures/cs188-fa26-lec04.pdf}}
+Original slide:
+\footnote{\url{https://inst.eecs.berkeley.edu/~cs188/fa26/assets/lectures/cs188-fa26-lec04.pdf}}
 
-Recording: \footnote{\url{https://www.youtube.com/watch?v=nQD7tN0yEqE}}
+Recording:
+\footnote{\url{https://www.youtube.com/watch?v=nQD7tN0yEqE}}
 
-\section{Standard search problems}
+\section{Standard Search Problems}
 
 State is a “black box”: arbitrary data structure.
 
 Goal test can be any function oveanything.
 
 Successor function can also be anything.
+
+\section{Contraint Satisfaction Problems}
+
+A special subset of search problems.
+
+State is defined by variables $X_i$ with values from a domain $D$ (sometimes $D$ depends on $i$).
+
+Goal test is a \textbf{set of constraints} specifying allowable combinations of values for subsets of variables.
+
+\subsection{CSP Examples}
+
+\subsubsection{Map Coloring}
+
+Variables: The states (WA, NT, Q, NSW, V, SA, T).
+
+Domains: $D$ = \{red, green, blue\}.
+
+Constraint: adjacent regions must have different colors.
+
+Implicit:
+
+Explicit:
+
+\subsubsection{N-Queens}
+
+\paragraph{Formulation 1}
+
+Variables: $X_{ij}$.
+
+Domains: \{0,1\}.
+
+Constraints:
+
+\paragraph{Formulation 2}
+
+Variables: $Q_k$.
+
+Domains: \{1,2,3,...$N$\}.
+
+Constraints:
+
+Implicit:
+
+Explicit:
+
+\paragraph{Constraint Graphs}
+
+\subparagraph{Binary CSP}
+
+Each constraint relates (at most) two variables.
+
+\subparagraph{Binary constraint graph}
+
+Nodes are variables, arcs show constraints.
+
+\subparagraph{Binary CSP}
+
+\subsubsection{Cryptarithmetic}
+
+\subsubsection{Sudoku}
+
+Variables: Each (open) square.
+
+Domains: \{1,2,...,9\}
+
+Constraints:
+
+9-way alldiff for each row
+
+9-way alldiff for each column
+
+9-way alldiff for each region (or can have a bunch of pairwise inequality constraints)
+
+\subsubsection{The Waltz Algorithm}
+
+This is not how people do computer vision nowadays, but one of the earlier approaches to computer vision, where you want to see what the picture is.
+
+The Waltz algorithm is for interpreting line drawings of solid polyhedra as 3D objects.
+
+An early example of an AI computation posed as a CSP.
+
+\subsection{Varieties of CSPs and Constraints}
+
+\subsubsection{Discrete Variables}
+
+\paragraph{Finite domains}
+
+Size $d$ means O($d^n$) complete assignments.
+
+Boolean CSPs, including Boolean satisfiability (NP-complete).
+
+\paragraph{Infinite domains}
+
+Job scheduling, variables are start/end times for each job.
+
+Linear constraints solvable, nonlinear undecidable.
+
+\subsubsection{Continuous Variables}
+
+Start/end times for Hubble Telescope observations.
+
+Linear constraints solvable in polynomial time by LP methods.
+
+\subsection{Varieties of Constraints}
+
+\subsubsection{Unary constraints}
+
+Involve a single variable (equivalent to reducing domains).
+
+\subsubsection{Binary constraints}
+
+Involve pairs of variables.
+
+\subsubsection{Higher-order constraints}
+
+Cryptarithmetic column constraints.
+
+\subsection{Preferences (Soft constraints)}
+
+Red is better than green.
+
+Often representable by a cost for each variable assignment.
+
+Gives constrained optimization problems.
+
+(We'll ignore these until we get to Bayes' nets).
+
+\subsection{Real-World CSPs}
+
+Scheduling problems: e.g., when can we all meet?
+
+Timetabling problems: e.g., which class is offered when and where?
+
+Assignment problems: e.g., who teaches what class
+
+Hardware configuration
+
+Transportation scheduling
+
+Factory scheduling
+
+Circuit layout
+
+Fault diagnosis
+
+... lots more!
+
+\section{Solving CSPs}
+
+30 37
+
+
+
+

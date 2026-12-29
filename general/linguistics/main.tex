@@ -189,6 +189,35 @@
 \renewcommand{\chaptername}{Chapter}
 \renewcommand{\figurename}{Figure}
 \renewcommand{\tablename}{Table}
+
+\makeatletter
+% \newcommand{\fnmark}[1]{%
+%   \textsuperscript{\hyperref[fnlink:#1]{#1}}%
+% }
+% \newcommand{\fntext}[2]{%
+%   \begingroup
+%   \renewcommand{\thefootnote}{#1}%
+%   \footnotetext{%
+%     \phantomsection
+%     \label{fnlink:#1}%
+%     \nolinkurl{#2}%
+%   }%
+%   \endgroup
+\newcommand{\fnmark}[1]{%
+  \textsuperscript{\hyperlink{fnlink:\thechapter:#1}{#1}}%
+}
+\newcommand{\fntext}[2]{%
+  \begingroup
+  \renewcommand{\thefootnote}{#1}%
+  \footnotetext{%
+    \raisebox{\baselineskip}[0pt][0pt]{\hypertarget{fnlink:\thechapter:#1}{}}%
+    #2%
+  }%
+  \endgroup
+}
+\makeatother
+
+
 \begin{document}
 
 \vspace{0.5 cm} % Adjust the space before the lines as needed    
