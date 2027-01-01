@@ -1,123 +1,87 @@
-\documentclass[oneside,a4paper,13pt]{extreport}
+\documentclass[oneside,a4paper,12pt]{extreport}
 
-% Example citation to ensure Biber finds a citation
-% Replace 'samplekey' with an actual key from references.bib
-
-\usepackage{amsmath}
-% Font tiếng Việt
+% Vietnamese
 \usepackage[T5]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{times}
-\usepackage{booktabs}
 \usepackage{mathptmx}
-
-\usepackage{multirow}
-\usepackage{longtable}
-\usepackage{multicol}  % Để tạo nhiều cột
-\usepackage{etoolbox}  % Để tùy chỉnh khoảng cách giữa chữ viết tắt và giải thích
-\usepackage{listings}
-\usepackage{xcolor}
 \DeclareTextSymbolDefault{\DH}{T1}
 
-\usepackage[
-    style=ieee,      % Sử dụng định dạng IEEE
-         % Sắp xếp theo năm, sau đó theo tác giả, sau đó theo tiêu đề
-    backend=biber,   % Sử dụng Biber thay vì BibTeX
-    doi=true,        % Hiển thị DOI (nếu có)
-    url=true,        % Hiển thị URL trong danh mục tài liệu tham khảo
-    isbn=false       % Không hiển thị ISBN
-]{biblatex}
-
-\usepackage[unicode]{hyperref} % Hỗ trợ Unicode cho hyperlink
-\addbibresource{references.bib} % Kết nối với file tài liệu tham khảo
-\usepackage{bbding}
-\usepackage{pifont}
-\usepackage{nomencl}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
-\makenomenclature
-\usepackage{listings} % Gói hiển thị code
-\usepackage{xcolor}
-\lstset{
-    language=Python,
-    basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{blue},
-    commentstyle=\color{gray},
-    stringstyle=\color{red},
-    frame=single, % Khung bao quanh code
-    breaklines=true % Xuống dòng nếu quá dài
-}
-\makeatletter
-\def\blx@maxline{77}
-\makeatother
-
-% Chèn hình, các hình trong luận văn được để trong thư mục images/
+% Math, Table, Figure, and List
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, multirow, longtable, array, multicol}
+\usepackage{tabularx}
 \usepackage{graphicx}
 \graphicspath{{images/}}
-
-% Chèn và định dạng mã nguồn
-\usepackage{listings}
-\usepackage{color}
-\definecolor{codegreen}{rgb}{0,0.6,0}
-\definecolor{codegray}{rgb}{0.5,0.5,0.5}
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
-
-\lstdefinestyle{mystyle}{
-    backgroundcolor=\color{backcolour},   
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{magenta},
-    numberstyle=\tiny\color{codegray},
-    stringstyle=\color{codepurple},
-    basicstyle=\footnotesize,
-    breakatwhitespace=false,         
-    breaklines=true,                 
-    captionpos=b,                    
-    keepspaces=true,                 
-    numbers=left,                    
-    numbersep=5pt,                  
-    showspaces=false,                
-    showstringspaces=false,
-    showtabs=false,                  
-    tabsize=2
-}
-\lstset{style=mystyle}
-
-% Chèn và định dạng mã giả
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage{amsmath, amssymb}
+\usepackage{bbding}
+\usepackage{pifont}
+\usepackage{etoolbox}
+\usepackage{xcolor}
 
-\makeatletter
-\def\BState{\State\hskip-\ALG@thistlm}
-\makeatother
-
-% Bảng biểu
-\usepackage{multirow}
-\usepackage{array}
+% Align columns in tables
 \newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 
-% Định dạng chapter
-\usepackage{titlesec}
-\titleformat{\chapter}
-    [display] 
-    {\normalfont\bfseries\large}{\chaptername \ \thechapter}{10pt}{\huge}
-\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+% Source code formatting
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codepurple},
+    backgroundcolor=\color{backcolour},
+    numberstyle=\tiny\color{codegray},
+    numbers=left,
+    numbersep=5pt,
+    frame=single,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=false,
+    keepspaces=true,
+    showstringspaces=false,
+    showspaces=false,
+    showtabs=false,
+    tabsize=2
+}
 
+% Reference management
+\usepackage[
+    style=ieee,
+    backend=biber,
+    doi=true,
+    url=true,
+    isbn=false
+]{biblatex}
+\addbibresource{references.bib}
+
+\makeatletter
+\def\blx@maxline{77}
+\makeatother
+
+% Contents, Abbreviations
+\usepackage{nomencl}
+\makenomenclature
+
+% Title formatting
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+    {\normalfont\bfseries\large}{\chaptername\ \thechapter}{10pt}{\huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
 \titleformat{\section}
     {\normalfont\bfseries\large}{\thesection}{1em}{}
-
 \titleformat{\subsection}
     {\normalfont\bfseries\normalsize}{\thesubsection}{1em}{}
-
 \titleformat{\subsubsection}
     {\normalfont\bfseries\normalsize}{\thesubsubsection}{1em}{}
-
 \titleformat{\paragraph}
     {\normalfont\bfseries\normalsize}{\theparagraph}{1em}{}
-
 \titleformat{\subparagraph}
     {\normalfont\bfseries\normalsize}{\thesubparagraph}{1em}{}
 
@@ -126,77 +90,57 @@
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 \renewcommand{\theparagraph}{\alph{paragraph}.}
 \renewcommand{\thesubparagraph}{\roman{subparagraph}.}
-
 \setcounter{secnumdepth}{5}
 \setcounter{tocdepth}{5}
 
-% Dãn dòng 1.5
+% Line spacing and indentation
 \usepackage{setspace}
 \onehalfspacing
-
-% Thụt vào đầu dòng
 \usepackage{indentfirst}
 
-\lstset{
-    language=Python,
-    basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{blue},
-    stringstyle=\color{red},
-    commentstyle=\color{gray},
-    breaklines=true
-}
-
-% Canh lề
+% Margin
 \usepackage[
-  top=35mm,
-  bottom=30mm,
-  left=35mm,
-  right=20mm,
-  footskip=15mm,
-  includefoot]{geometry}
+    top=35mm, bottom=30mm, left=35mm, right=20mm,
+    footskip=15mm, includefoot
+]{geometry}
 
-
-% Trang bìa
+% Cover page
 \usepackage{tikz}
 \usetikzlibrary{calc}
-\newcommand\HRule{\rule{\textwidth}{1pt}}
-
-\usepackage{fancyhdr}
+\newcommand{\HRule}{\rule{\textwidth}{1pt}}
 \usepackage{lipsum}
-\usepackage{amsmath}
-\usepackage{nomencl}
-\usepackage{adjustbox} 
-\makenomenclature
+\usepackage{adjustbox}
 
-\fancyhf{} % Xóa tất cả header/footer
-\fancyhead[C]{\thepage} % Hiển thị số trang ở giữa header
+% Header and footer
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.49998pt}
+\fancyhf{}
+\fancyhead[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 \pagestyle{fancy}
-
-% Loại bỏ đường kẻ header và footer
-\renewcommand{\headrulewidth}{0pt} % Không có đường kẻ trên
-\renewcommand{\footrulewidth}{0pt} % Không có đường kẻ dưới
-
-% Redefine the plain pagestyle (áp dụng cho trang mới)
 \fancypagestyle{plain}{%
-\fancyhf{} % Xóa header/footer
-\fancyhead[C]{\thepage} % Chỉ giữ số trang ở giữa header
-\renewcommand{\headrulewidth}{0pt} % Không có đường kẻ trên
-\renewcommand{\footrulewidth}{0pt} % Không có đường kẻ dưới
+    \fancyhf{}
+    \fancyhead[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
 }
 
-
+% Sectioning name
 \renewcommand{\chaptername}{Chapter}
 \renewcommand{\figurename}{Figure}
 \renewcommand{\tablename}{Table}
-\begin{document}
-
-\vspace{0.5 cm} % Adjust the space before the lines as needed    
-\newpage
-
-
-% \renewcommand{\contentsname}{Contents}
+\renewcommand{\contentsname}{Contents}
 \renewcommand{\listfigurename}{List of Figures}
 \renewcommand{\listtablename}{List of Tables}
+
+% Hyperref
+\usepackage[unicode]{hyperref}
+
+\begin{document}
+
+\vspace{0.5cm}
+\newpage
 
 \thispagestyle{empty}
 \tableofcontents
@@ -213,30 +157,30 @@
 \thispagestyle{empty}
 
 \renewcommand{\nomname}{Appendix}
-\setlength{\nomlabelwidth}{3cm}  % Tùy chỉnh độ rộng của cột chứa chữ viết tắt
-\renewcommand{\nomlabel}[1]{#1\hfil}  
+\setlength{\nomlabelwidth}{3cm}
+\renewcommand{\nomlabel}[1]{#1\hfil}
 
 \chapter*{Appendix}
 \begin{longtable}{|c|p{12cm}|}
-	\hline
-	\textbf{Abbreviation} & \textbf{Meaning} \\ \hline
-	\endfirsthead
-	
-	\hline
-	\textbf{Abbreviation} & \textbf{Meaning} \\ \hline
-	\endhead
-	
-	\hline \multicolumn{2}{r}{{Tiếp tục ở trang tiếp theo}} \\ \hline
-	\endfoot
-	
-	\hline
-	\endlastfoot
-	AI & Artificial Intelligence \\ \hline
-	
+    \hline
+    \textbf{Abbreviation} & \textbf{Meaning} \\ \hline
+    \endfirsthead
+
+    \hline
+    \textbf{Abbreviation} & \textbf{Meaning} \\ \hline
+    \endhead
+
+    \hline \multicolumn{2}{r}{{Tiếp tục ở trang tiếp theo}} \\ \hline
+    \endfoot
+
+    \hline
+    \endlastfoot
+    AI & Artificial Intelligence \\ \hline
+
 \end{longtable}
 
-% Các chương nội dung
-\setcounter{chapter}{0} % Đặt lại số chương bắt đầu từ 1
+% Substantive chapters
+\setcounter{chapter}{0}
 \include{Chapter1/Chapter01}
 \include{Chapter2/Chapter02}
 \include{Chapter3/Chapter03}
@@ -248,11 +192,7 @@
 % \include{Chapter9/Chapter09}
 % \include{Chapter10/Chapter10}
 
-% \renewcommand{\bibname}{Tài liệu tham khảo}
+% % Reference management
+% \renewcommand{\bibname}{Reference}
 % \printbibliography
 \end{document}
-
-
-     
-%%------------------------------------------------------------%%
-%%------------------------------------------------------------%%
